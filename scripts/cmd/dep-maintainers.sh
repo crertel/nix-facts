@@ -1,7 +1,7 @@
 require_edges
 ARG="${ARGS[1]:-}"
 if [ -z "$ARG" ]; then echo "Usage: nix-facts dep-maintainers <attr>" >&2; exit 1; fi
-ARG=$(printf '%s' "$ARG" | sed "s/'/'''/g")
+ARG=$(printf '%s' "$ARG" | sed "s/'/''/g")
 if [ "$ALL" = 1 ]; then LIMIT=""; else LIMIT="LIMIT 50"; fi
 query "WITH RECURSIVE dep_tree AS (
   SELECT drv_path FROM packages WHERE attr ILIKE '$ARG'

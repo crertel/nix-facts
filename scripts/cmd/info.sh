@@ -1,6 +1,6 @@
 ARG="${ARGS[1]:-}"
 if [ -z "$ARG" ]; then echo "Usage: nix-facts info <attr>" >&2; exit 1; fi
-ARG=$(printf '%s' "$ARG" | sed "s/'/'''/g")
+ARG=$(printf '%s' "$ARG" | sed "s/'/''/g")
 if @duckdb@ -readonly "$DB" -c "SELECT 1 FROM package_passthru LIMIT 1" >/dev/null 2>&1; then
   PASSTHRU_COLS=", pt.has_tests, pt.has_update_script"
   PASSTHRU_JOIN="LEFT JOIN package_passthru pt ON p.attr = pt.attr"
