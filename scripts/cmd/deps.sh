@@ -1,7 +1,7 @@
 require_edges
 ARG="${ARGS[1]:-}"
 if [ -z "$ARG" ]; then echo "Usage: nix-facts deps <attr>" >&2; exit 1; fi
-ARG=$(printf '%s' "$ARG" | sed "s/'/'''/g")
+ARG=$(printf '%s' "$ARG" | sed "s/'/''/g")
 if [ "$ALL" = 1 ]; then
   DESCFN="description"; LIMIT=""
 else

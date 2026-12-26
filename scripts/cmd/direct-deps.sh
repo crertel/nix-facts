@@ -1,7 +1,7 @@
 require_edges
 ARG="${ARGS[1]:-}"
 if [ -z "$ARG" ]; then echo "Usage: nix-facts direct-deps <attr> [depth]" >&2; exit 1; fi
-ARG=$(printf '%s' "$ARG" | sed "s/'/'''/g")
+ARG=$(printf '%s' "$ARG" | sed "s/'/''/g")
 DEPTH="${ARGS[2]:-1}"
 if ! echo "$DEPTH" | grep -qE '^[0-9]+$'; then
   echo "ERROR: depth must be a positive integer" >&2; exit 1
